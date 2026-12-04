@@ -1,5 +1,12 @@
 {
   "dependencies": {
-    "@tachibtc/tachi-sdk-ts": "^0.3.0"
+    "@tachibtc/tachi-sdk-ts": "^0.3.0",
+    "@tachibtc/taurus-vault-core": "^0.4.1",
+    "@tachibtc/taurus-wallet-aggregator": "^0.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
   }
 }

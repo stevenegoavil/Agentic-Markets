@@ -76,4 +76,5 @@ Stretch, only if time remains
 [ ] DeFi frontend flair
 [ ] AI description of findings
 ```  
-My own estimate for hosting plus the submission form is about 1–2h, which is on top of the 23–35h in your table.
+#
+My own estimate for hosting plus the submission form is about 1–2h, which is on top of the 23–35h in the table.
