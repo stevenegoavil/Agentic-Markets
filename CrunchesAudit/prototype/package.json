@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@tachibtc/tachi-sdk-ts": "^0.3.0"
+  }
+}
