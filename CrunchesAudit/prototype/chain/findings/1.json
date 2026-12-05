@@ -1,0 +1,26 @@
+{
+  "bountyId": "1",
+  "tool": "slither+detect.py",
+  "detection": {
+    "detector": "unprotected-transfer",
+    "contract": "VulnerableVault",
+    "function": "emergencySweep(address)",
+    "lines": [
+      38,
+      39,
+      40,
+      41,
+      42
+    ],
+    "file": "contracts/VulnerableVault.sol",
+    "description": "emergencySweep(address) moves tokens with no access check on msg.sender"
+  },
+  "finding": [
+    "0x0000000000000000000000000000000000000001",
+    "0x309411c4",
+    4,
+    "0x9462b11fa95855f968f4defdfb25b8ca4cee88a6b488eab4ca3493946547c41e"
+  ],
+  "description": "emergencySweep(address) moves tokens with no access check on msg.sender (contracts/VulnerableVault.sol#L38-L42)",
+  "salt": "0x1258463e9d5dbc5022077c3f8da769971c2b84a184fcfe32f0fd1b278db95866"
+}
