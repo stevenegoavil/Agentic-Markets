@@ -56,20 +56,20 @@ Schedule Plan
 [x] Structured findings output
 [x] Hash commit first, then reveal
 5. Frontend 
-[ ] Your existing theme template
-[ ] Wallet connect with the Signet network added
-[ ] Flows for posting a bounty, bonding, commit, reveal and payout
-[ ] Read-only views that work without a wallet
+[x] Your existing theme template
+[x] Wallet connect with the Signet network added (demo wallet, see the 5:20PM update)
+[x] Flows for posting a bounty, bonding, commit, reveal and payout
+[x] Read-only views that work without a wallet
 6. Signet deployment and debugging 
 [x] Deploy all contracts to Signet
 [x] Collect successful transaction links on signet.tachibtcscan.com
 7. Live deployment (not in your table)
-[ ] Host the frontend on Vercel, Netlify or Cloudflare Pages
-[ ] Add environment variables: RPC URL and contract addresses
-[ ] Host the agent if it runs server-side
-[ ] Test the link in an incognito window
+[x] Host the frontend on Vercel, Netlify or Cloudflare Pages
+[x] Add environment variables: RPC URL and contract addresses (none needed: addresses are bundled, RPC goes through a /rpc rewrite)
+[x] Host the agent if it runs server-side (n/a: the agent runs from the CLI)
+[x] Test the link in an incognito window
 8. Docs 
-[ ] README: what the agent does autonomously, where Tachi is used, and what's mocked or off-chain
+[x] README: what the agent does autonomously, where Tachi is used, and what's mocked or off-chain
 [ ] Security note: key custody, spending controls, trusted services and known limitations (the evaluator is trusted)
 9. Demo video 
 [ ] 2–4 minutes, at least 720p, audio without music, showing the full flow
@@ -85,6 +85,34 @@ Stretch, only if time remains
 #
 Updaed timelimit to reflect real time spent and no longer having contrants 
 #
+UPDATE 12/5/2026 5:20PM:
+
+## Frontend and live deployment
+
+The frontend is live at https://crunchesaudit.vercel.app/ and drove a full bounty (#2) from the browser: post, claim, commit, reveal, evaluate, payout. The evaluate transaction is [`3ff46bc3…`](https://signet.tachibtcscan.com/tx/3ff46bc3e881deab4378d1b6700e1d7cf68eeb0565a40164ca4bda0af5ef0c66). It was added in one commit (`c633548`) because it was built as a whole on top of an existing scaffold. Source and run instructions: [`frontend/README.md`](../frontend/README.md).
+
+### Reused vs new
+The project scaffold came from the Qwindow frontend built earlier for a previous hackathon project (QuantumPass on QoreChain), which is why the app looks the same.
+- **Reused:** the Vite, Tailwind 4 and shadcn setup, the monochrome theme (`index.css`), the JetBrains Mono font, the `Card`, `Badge`, `Button` and `Tabs` components, and the page layout style.
+- **New for CrunchesAudit:** the Tachi chain layer (`chain.js`), the demo wallet and transaction signing (`wallet.js`), the four pages (Bounties, Bounty detail with the phase actions, Contracts, Transactions), the `/rpc` proxy and `vercel.json`.
+
+### Wallet decision
+- Tachi has no MetaMask-style connection: the RPC has no `eth_*` methods, and EVM transactions spend VTXOs and are signed with BIP-340 Schnorr, not ECDSA. The EVM chain id is `0x54434849`.
+- The Taurus Vault extension does manage keys, but a console check on a page (`Object.keys(window)` filtered for tachi, taurus, vault, btc, bitcoin, unisat, xverse) returned an empty array, so it injects nothing a website can use.
+- So the app has a **demo wallet**: paste a Signet test mnemonic, derive the account with `@tachibtc/taurus-wallet-aggregator`, and sign in the page with `@tachibtc/tachi-sdk-ts`, mirroring `src/lib.ts`. The mnemonic stays in the tab's `sessionStorage`.
+
+### Problems we ran into
+- **CORS and the RPC.** A hosted page cannot assume the Tachi RPC allows cross-origin calls, so all RPC calls go through same-origin `/rpc` (a Vite proxy in dev, a rewrite in `vercel.json` in production).
+- **The SDK ignored the `/rpc` prefix.** It builds URLs from the origin root, so the first run returned `POST /tachi_evmCall` 404. Fixed with a small `fetch` wrapper that adds the prefix.
+- **Nested links.** The target address link sat inside the bounty card link, which React flagged as an invalid nested `<a>`. The list now shows plain text there and the link stays on the detail page.
+- **Slow install on a mounted folder.** `npm install` timed out when run inside the synced project folder, so it was run on a local disk and only the source was copied back.
+- **Browser Buffer.** The wallet libraries expect `Buffer`, so a `buffer` polyfill loads first.
+
+### Verified
+- Live reads on the hosted site in an incognito window (bounties #1 and #2 shown as Paid).
+- Wallet connect derives the same poster address (`0xed2c…c6c2`) as the scripts.
+- Bounty #2 end to end from the page, with the poster (account 0) posting and the auditor (account 1) doing the rest, as the escrow refuses self-audits.
+
 UPDATE 12/5/2026 2:00PM:
 
 ## Auditor agent and Signet deployment

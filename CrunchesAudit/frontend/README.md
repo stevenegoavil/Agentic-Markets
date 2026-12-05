@@ -2,6 +2,10 @@
 
 A small React app for the CrunchesAudit bounty marketplace on Tachi Signet. It shows every step of the audit flow live from the chain and lets you drive each step with a demo wallet.
 
+## Origins
+
+The scaffold (Vite, Tailwind 4, shadcn-style components, the monochrome theme and JetBrains Mono) is reused from the Qwindow frontend from an earlier hackathon project, so the look matches. The Tachi chain layer, demo wallet, pages and deployment config are new for this project. The full story is in [`docs/build-log.md`](../docs/build-log.md).
+
 ## Pages
 
 | Route | What it shows |
