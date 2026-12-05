@@ -70,7 +70,7 @@ Schedule Plan
 [x] Test the link in an incognito window
 8. Docs 
 [x] README: what the agent does autonomously, where Tachi is used, and what's mocked or off-chain
-[ ] Security note: key custody, spending controls, trusted services and known limitations (the evaluator is trusted)
+[x] Security note: key custody, spending controls, trusted services and known limitations (the evaluator is trusted)
 9. Demo video 
 [ ] 2–4 minutes, at least 720p, audio without music, showing the full flow
 [ ] Upload it to ETHGlobal.com
