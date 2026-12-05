@@ -3,7 +3,7 @@
 59 tests run on an in-process Cancun EVM (`@ethereumjs/evm`), using Node's built-in test runner. No Tachi node, wallet or gas is needed to run them.
 
 ```
-cd prototype/chain
+cd backend/chain
 npm install
 npm test          # tests only (about 35 s, almost all of it the fuzz test)
 npm run check     # compile + deploy-gas measurement + tests
@@ -108,7 +108,7 @@ Result: 6,822 to 3,825 bytes, 98% to 88% of the cap. The cost is that `SafeToken
 
 **6. Environment.**
 - Node's test runner needs a quoted glob (`"test/*.test.js"`); passing the folder name fails on Node 22.
-- Run the npm scripts from `prototype/chain`, not `prototype`. The two folders have separate `package.json` files, and only `chain` defines `test` and `check`.
+- Run the npm scripts from `backend/chain`, not `backend`. The two folders have separate `package.json` files, and only `chain` defines `test` and `check`.
 - `npm audit` reports 4 high-severity warnings, all in dev dependencies. Do not run `npm audit fix --force`; it can change package versions and break the harness.
 
 ## Known gaps
