@@ -46,17 +46,17 @@ Schedule Plan
 [x] Unit tests for each contract
 [x] Fuzz and invariant tests, if the toolchain allows
 4. Auditor agent (3–5h)
-[ ] A real tool run against the vulnerable target
-[ ] Structured findings output
-[ ] Hash commit first, then reveal
+[x] A real tool run against the vulnerable target
+[x] Structured findings output
+[x] Hash commit first, then reveal
 5. Frontend (4–6h)
 [ ] Your existing theme template
 [ ] Wallet connect with the Signet network added
 [ ] Flows for posting a bounty, bonding, commit, reveal and payout
 [ ] Read-only views that work without a wallet
 6. Signet deployment and debugging (2–4h)
-[ ] Deploy all contracts to Signet
-[ ] Collect successful transaction links on signet.tachibtcscan.com
+[x] Deploy all contracts to Signet
+[x] Collect successful transaction links on signet.tachibtcscan.com
 7. Live deployment (not in your table)
 [ ] Host the frontend on Vercel, Netlify or Cloudflare Pages
 [ ] Add environment variables: RPC URL and contract addresses
@@ -78,6 +78,67 @@ Stretch, only if time remains
 ```  
 #
 My own estimate for hosting plus the submission form is about 1–2h, which is on top of the 23–35h in the table.
+#
+UPDATE 12/5/2026 2:00PM:
+
+## Auditor agent and Signet deployment
+
+All six contracts are deployed on Tachi Signet and one full bounty ran end to end: post, claim, commit, reveal, evaluate, payout. Details and the problems hit along the way: [`src/README.md`](src/README.md).
+
+### Deployed contracts
+
+| Contract | Address |
+|---|---|
+| `MockToken` (CRUNCH) | [`0x7f086aba3100786be886ba1096cb4ac17df827a9`](https://signet.tachibtcscan.com/evm/contract/0x7f086aba3100786be886ba1096cb4ac17df827a9) |
+| `AuditorBond` | [`0x74ea4cd62b5c1496a6884a9735e77e6c4c98dc4b`](https://signet.tachibtcscan.com/evm/contract/0x74ea4cd62b5c1496a6884a9735e77e6c4c98dc4b) |
+| `FindingsCommitReveal` | [`0x1c1a311976b9fff98fc668d0e3297d0c48c648b1`](https://signet.tachibtcscan.com/evm/contract/0x1c1a311976b9fff98fc668d0e3297d0c48c648b1) |
+| `Evaluator` | [`0x32ef8cee5e6ac95a5943494b04fadc2349b45524`](https://signet.tachibtcscan.com/evm/contract/0x32ef8cee5e6ac95a5943494b04fadc2349b45524) |
+| `BountyEscrow` | [`0x652e2e2f9e83912ebdc05c7bb1bdc6ac95047c1f`](https://signet.tachibtcscan.com/evm/contract/0x652e2e2f9e83912ebdc05c7bb1bdc6ac95047c1f) |
+| `VulnerableVault` | [`0x961d18d7bfa095059e167afd39493c3b573b7f2e`](https://signet.tachibtcscan.com/evm/contract/0x961d18d7bfa095059e167afd39493c3b573b7f2e) |
+
+Poster / deployer: `0xed2cd7f86339f198d592e81f8540b1a06f4cc6c2`. Auditor: `0xd533059c5f93b8dedb26ca1b99172b69f32be6d7`. The full list is in `prototype/deployments/signet.json`.
+
+### What the agent does
+
+1. Runs Slither plus a custom detector (`chain/agent/detect.py`) against `VulnerableVault`. Slither alone did not flag the missing access control, so the detector flags functions that move tokens without ever reading `msg.sender`. It finds `emergencySweep(address)`.
+2. Builds the on-chain finding (target, selector, severity, description hash) and a random salt, and saves it to `findings/1.json`.
+3. Bonds and claims the bounty, checks its offline commitment hash against the contract's own `hashFinding`, then commits.
+4. Waits for a later block, reveals, and calls `evaluate`. The evaluator confirms the finding matches a registered bug, the bond comes back and the reward is paid.
+
+Result: bounty 1 ended Paid. The auditor received 20 CRUNCH (bond returned) and 100 CRUNCH (reward).
+
+### Transactions (all successful)
+
+| # | Step | Tx |
+|---|---|---|
+| 1 | deploy MockToken | [`6a223eb4…`](https://signet.tachibtcscan.com/tx/6a223eb4244aaa387a91e177dce9a0b89274c255dc2f2862b922a48afa3e22d5) |
+| 2 | deploy AuditorBond | [`ae29916b…`](https://signet.tachibtcscan.com/tx/ae29916b12aac776e26dc06a44ea945548333949c936b19eee756e2fcb22208e) |
+| 3 | deploy FindingsCommitReveal | [`a720009f…`](https://signet.tachibtcscan.com/tx/a720009f427765ca54a03046b1beb4afc98a809db3be78fcda440af527a73bca) |
+| 4 | deploy Evaluator | [`47117379…`](https://signet.tachibtcscan.com/tx/47117379218f199a04024c97fdbc13c35b19e603fd11fb8797778992e619e049) |
+| 5 | deploy BountyEscrow | [`8c52084e…`](https://signet.tachibtcscan.com/tx/8c52084e909172d5a352b31d4615aeda9126c3fdf80ed907e12a81e6c77b3e1e) |
+| 6 | deploy VulnerableVault | [`6ad548eb…`](https://signet.tachibtcscan.com/tx/6ad548ebbd6e185b90349f87f134efd7e0411dd9d948f2417312182de6f9ed40) |
+| 7 | AuditorBond.setEscrow | [`11439433…`](https://signet.tachibtcscan.com/tx/1143943337ee152bbcf4aaddb3f27bd2938179ebcba743f0c3d48351bf3007e6) |
+| 8 | FindingsCommitReveal.setEscrow | [`edfad8e2…`](https://signet.tachibtcscan.com/tx/edfad8e2f2a9f22fec55853b77041379718a3acd1ab4f20c0f0d77aec8055031) |
+| 9 | Evaluator.setEscrow | [`f8d5b636…`](https://signet.tachibtcscan.com/tx/f8d5b636a55b3ab60aa7a486f9fb41b3a30f1c50ac4e8cfe2b74dbcf1e33f7d3) |
+| 10 | Evaluator.registerVuln | [`a8da6bee…`](https://signet.tachibtcscan.com/tx/a8da6bee7d256cb540ea45ddf623a0017b78237e8d7f767c1194acfa009798eb) |
+| 11 | poster mint | [`6759567c…`](https://signet.tachibtcscan.com/tx/6759567c547bf4e9bd8ae9710f424fa64f39bd48b762e5283e34266cb685320a) |
+| 12 | poster approve | [`1c3ab130…`](https://signet.tachibtcscan.com/tx/1c3ab1308f6a2dafdf3a7886fcf202ce30450a6511a5a40f42a869a027569898) |
+| 13 | poster createBounty | [`be08f47c…`](https://signet.tachibtcscan.com/tx/be08f47c090329a6dedbfe719cd9cda06de6d071f95ba9676329c8534d13b67a) |
+| 14 | auditor mint | [`6c16fc43…`](https://signet.tachibtcscan.com/tx/6c16fc43ce19577c143dfeee80dacec8d80c0b7b94dd9bf54cebb39415989fc8) |
+| 15 | auditor approve (escrow) | [`6a149534…`](https://signet.tachibtcscan.com/tx/6a1495341a1fd17971652cc27163eb871a959aa9dd77bbb7cdc7be03087ca1ad) |
+| 16 | auditor approve (bond) | [`0c390c73…`](https://signet.tachibtcscan.com/tx/0c390c73609e7845670f2dd8d6df9d0c2a257e9fe886c948468601976654aca2) |
+| 17 | auditor claim | [`43f9215b…`](https://signet.tachibtcscan.com/tx/43f9215bb8f579e42429ef83da92edb2d5c92aff10fc0d7ad121d63b147a57fb) |
+| 18 | auditor commit | [`4c1113c1…`](https://signet.tachibtcscan.com/tx/4c1113c1d1f7fdf975256ea356977a6b1b06274a416299e995de984eeaf49e36) |
+| 19 | auditor reveal | [`e799afb8…`](https://signet.tachibtcscan.com/tx/e799afb841dfa277709629a7a10800a86607b27f450e80943da563bad986f2a6) |
+| 20 | evaluate (payout) | [`d4715708…`](https://signet.tachibtcscan.com/tx/d4715708772c0fa4e006729f442dd21c39b3afcda13c2a1ef9304846e42f03c6) |
+
+Deploy and wiring cost about 3,145 sats; the agent run cost about 900 sats plus the 3,000 sats sent to the auditor for gas.
+
+### Run it yourself
+
+1. `cd prototype && npm install`, with `MNEMONIC` in `.env` and Slither installed (`pip install slither-analyzer`, solc 0.8.24).
+2. `npx tsx --env-file=.env src/05-deploy-all.ts` is a dry run; add `--send` to deploy and wire all contracts.
+3. `npx tsx --env-file=.env src/06-run-agent.ts --send` runs the full flow once. Neither script is safe to re-run after a partial failure.
 #
 UPDATE 12/5/2026 12:50PM:
 
