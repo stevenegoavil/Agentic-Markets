@@ -2,7 +2,8 @@
   "dependencies": {
     "@tachibtc/tachi-sdk-ts": "^0.3.0",
     "@tachibtc/taurus-vault-core": "^0.4.1",
-    "@tachibtc/taurus-wallet-aggregator": "^0.4.5"
+    "@tachibtc/taurus-wallet-aggregator": "^0.4.5",
+    "solc": "^0.8.39"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
