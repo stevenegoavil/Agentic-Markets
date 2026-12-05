@@ -1,5 +1,5 @@
 # CrunchesAudit
-###### Deadline: Sun Dec 6, 12:00pm ET, about 42 hours from now. 
+###### Deadline: Sun Dec 6, 12:00pm ET 
 
 
 *I am currently still at the beginning stages of development - plan might change according to different issues that pop up or more optimized ideas*
@@ -32,29 +32,29 @@ the contracts are themselves the audit surface, covering commit-reveal front-run
 ## 
 ```
 Schedule Plan
-1. Setup (2–3h)
+1. Setup 
 [x] Read Tachi docs and set up the wallet and Signet faucet
 [x] Deploy a test contract to Signet to confirm the deploy path works
 [x] Create the public GitHub repo and commit frequently, since judges review the code manually
-2. Contracts (6–9h)
+2. Contracts 
 [x] BountyEscrow
 [x] FindingsCommitReveal
 [x] AuditorBond
 [x] Intentionally vulnerable target contract
 [x] Evaluator role that verifies findings and triggers the payout
-3. Tests (3–4h)
+3. Tests 
 [x] Unit tests for each contract
 [x] Fuzz and invariant tests, if the toolchain allows
-4. Auditor agent (3–5h)
+4. Auditor agent 
 [x] A real tool run against the vulnerable target
 [x] Structured findings output
 [x] Hash commit first, then reveal
-5. Frontend (4–6h)
+5. Frontend 
 [ ] Your existing theme template
 [ ] Wallet connect with the Signet network added
 [ ] Flows for posting a bounty, bonding, commit, reveal and payout
 [ ] Read-only views that work without a wallet
-6. Signet deployment and debugging (2–4h)
+6. Signet deployment and debugging 
 [x] Deploy all contracts to Signet
 [x] Collect successful transaction links on signet.tachibtcscan.com
 7. Live deployment (not in your table)
@@ -62,10 +62,10 @@ Schedule Plan
 [ ] Add environment variables: RPC URL and contract addresses
 [ ] Host the agent if it runs server-side
 [ ] Test the link in an incognito window
-8. Docs (1.5–2h)
+8. Docs 
 [ ] README: what the agent does autonomously, where Tachi is used, and what's mocked or off-chain
 [ ] Security note: key custody, spending controls, trusted services and known limitations (the evaluator is trusted)
-9. Demo video (1.5–2h)
+9. Demo video 
 [ ] 2–4 minutes, at least 720p, audio without music, showing the full flow
 [ ] Upload it to ETHGlobal.com
 10. Submission
@@ -77,7 +77,7 @@ Stretch, only if time remains
 [ ] AI description of findings
 ```  
 #
-My own estimate for hosting plus the submission form is about 1–2h, which is on top of the 23–35h in the table.
+Updaed timelimit to reflect real time spent and no longer having contrants 
 #
 UPDATE 12/5/2026 2:00PM:
 
