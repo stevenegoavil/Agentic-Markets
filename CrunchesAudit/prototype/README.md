@@ -37,14 +37,14 @@ Schedule Plan
 [x] Deploy a test contract to Signet to confirm the deploy path works
 [x] Create the public GitHub repo and commit frequently, since judges review the code manually
 2. Contracts (6–9h)
-[ ] BountyEscrow
-[ ] FindingsCommitReveal
-[ ] AuditorBond
-[ ] Intentionally vulnerable target contract
-[ ] Evaluator role that verifies findings and triggers the payout
+[x] BountyEscrow
+[x] FindingsCommitReveal
+[x] AuditorBond
+[x] Intentionally vulnerable target contract
+[x] Evaluator role that verifies findings and triggers the payout
 3. Tests (3–4h)
-[ ] Unit tests for each contract
-[ ] Fuzz and invariant tests, if the toolchain allows
+[x] Unit tests for each contract
+[x] Fuzz and invariant tests, if the toolchain allows
 4. Auditor agent (3–5h)
 [ ] A real tool run against the vulnerable target
 [ ] Structured findings output
@@ -78,7 +78,34 @@ Stretch, only if time remains
 ```  
 #
 My own estimate for hosting plus the submission form is about 1–2h, which is on top of the 23–35h in the table.
+#
+UPDATE 12/5/2026 12:50PM:
 
+## Contracts and tests
+
+All five contracts are written and tested locally in `prototype/chain`. They are not yet deployed to Signet; addresses and transaction links will be added here after phase 6.
+
+| Contract | Role |
+|---|---|
+| `BountyEscrow` | Holds the reward and drives the lifecycle: Open, Claimed, Committed, Revealed, then Paid or Rejected. Timeouts settle stalled bounties so no funds get stuck. |
+| `AuditorBond` | Locks the auditor's stake on claim. Releases it on a valid finding, slashes it to the poster on an invalid or missing one. |
+| `FindingsCommitReveal` | The auditor commits a hash first, then reveals. The hash binds chain, bounty and auditor, so a copied hash is useless to anyone else. |
+| `Evaluator` | The trusted verdict role. A finding is valid if its target and function selector were registered as a known bug at or above the claimed severity. Owner can override manually. |
+| `VulnerableVault` | Intentional bug: `emergencySweep` has no access check, so anyone can drain it. |
+| `MockToken` | Demo ERC-20 for bounties and bonds. |
+
+### Design decisions
+- **ERC-20, not BTC:** Tachi has no native BTC inside contracts, so rewards and bonds use a token.
+- **Gas cap:** Tachi limits a transaction to 1,000,000 gas. `BountyEscrow` was first 1.4M gas to deploy and was restructured down to 881,554 (88% of the cap).
+- **Trusted evaluator:** the owner decides what counts as a real vulnerability. Documented in the security note.
+
+### Test results
+59 tests pass, including a seeded fuzz test that checks token conservation, escrow and bond accounting, legal state transitions and exact payouts after every step. Seven deliberately planted bugs were all caught. Full details and the problems hit along the way: [`chain/test/README.md`](chain/test/README.md).
+
+### Run the tests
+1. `cd prototype/chain && npm install`
+2. `npm test` for the tests, or `npm run check` for compile, deploy-gas measurement and tests.
+#
 UPDATE 12/4/2026 7:43PM:
 
 ## Setup and Signet deployment log
