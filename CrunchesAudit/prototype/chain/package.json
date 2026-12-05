@@ -6,7 +6,8 @@
     "compile": "node scripts/compile.js",
     "measure": "node scripts/measure-deploy.js",
     "e2e": "node scripts/e2e.js",
-    "check": "npm run compile && npm run measure && npm run e2e"
+    "check": "npm run compile && npm run measure && npm test",
+    "test": "node --test \"test/*.test.js\""
   },
   "keywords": [],
   "author": "",
