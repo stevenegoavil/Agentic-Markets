@@ -1,0 +1,5 @@
+# keys
+.env
+
+state.json
+node_modules/
