@@ -1,0 +1,25 @@
+{
+  "bountyId": "1",
+  "detection": {
+    "detector": "unprotected-transfer",
+    "contract": "VulnerableVault",
+    "function": "emergencySweep(address)",
+    "lines": [
+      38,
+      39,
+      40,
+      41,
+      42
+    ],
+    "file": "contracts/VulnerableVault.sol",
+    "description": "emergencySweep(address) moves tokens with no access check on msg.sender"
+  },
+  "finding": [
+    "0x961d18d7bfa095059e167afd39493c3b573b7f2e",
+    "0x309411c4",
+    4,
+    "0x9462b11fa95855f968f4defdfb25b8ca4cee88a6b488eab4ca3493946547c41e"
+  ],
+  "description": "emergencySweep(address) moves tokens with no access check on msg.sender (contracts/VulnerableVault.sol#L38-L42)",
+  "salt": "0xd41da87ad698140fb782f56c7f17755ca83207a357551f666014117d2b697dcf"
+}

@@ -8,5 +8,15 @@
   "7 AuditorBond.setEscrow": "1143943337ee152bbcf4aaddb3f27bd2938179ebcba743f0c3d48351bf3007e6",
   "8 FindingsCommitReveal.setEscrow": "edfad8e2f2a9f22fec55853b77041379718a3acd1ab4f20c0f0d77aec8055031",
   "9 Evaluator.setEscrow": "f8d5b636a55b3ab60aa7a486f9fb41b3a30f1c50ac4e8cfe2b74dbcf1e33f7d3",
-  "10 Evaluator.registerVuln": "a8da6bee7d256cb540ea45ddf623a0017b78237e8d7f767c1194acfa009798eb"
+  "10 Evaluator.registerVuln": "a8da6bee7d256cb540ea45ddf623a0017b78237e8d7f767c1194acfa009798eb",
+  "11 poster mint": "6759567c547bf4e9bd8ae9710f424fa64f39bd48b762e5283e34266cb685320a",
+  "12 poster approve": "1c3ab1308f6a2dafdf3a7886fcf202ce30450a6511a5a40f42a869a027569898",
+  "13 poster createBounty": "be08f47c090329a6dedbfe719cd9cda06de6d071f95ba9676329c8534d13b67a",
+  "14 auditor mint": "6c16fc43ce19577c143dfeee80dacec8d80c0b7b94dd9bf54cebb39415989fc8",
+  "15 auditor approve": "6a1495341a1fd17971652cc27163eb871a959aa9dd77bbb7cdc7be03087ca1ad",
+  "16 auditor approve": "0c390c73609e7845670f2dd8d6df9d0c2a257e9fe886c948468601976654aca2",
+  "17 auditor claim": "43f9215bb8f579e42429ef83da92edb2d5c92aff10fc0d7ad121d63b147a57fb",
+  "18 auditor commit": "4c1113c1d1f7fdf975256ea356977a6b1b06274a416299e995de984eeaf49e36",
+  "19 auditor reveal": "e799afb841dfa277709629a7a10800a86607b27f450e80943da563bad986f2a6",
+  "20 auditor evaluate": "d4715708772c0fa4e006729f442dd21c39b3afcda13c2a1ef9304846e42f03c6"
 }
