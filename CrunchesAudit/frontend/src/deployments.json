@@ -1,0 +1,8 @@
+{
+  "MockToken": "0x7f086aba3100786be886ba1096cb4ac17df827a9",
+  "AuditorBond": "0x74ea4cd62b5c1496a6884a9735e77e6c4c98dc4b",
+  "FindingsCommitReveal": "0x1c1a311976b9fff98fc668d0e3297d0c48c648b1",
+  "Evaluator": "0x32ef8cee5e6ac95a5943494b04fadc2349b45524",
+  "BountyEscrow": "0x652e2e2f9e83912ebdc05c7bb1bdc6ac95047c1f",
+  "VulnerableVault": "0x961d18d7bfa095059e167afd39493c3b573b7f2e"
+}

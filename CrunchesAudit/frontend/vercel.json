@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/rpc/:path*", "destination": "https://rpc-signet.tachibtc.com/:path*" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
