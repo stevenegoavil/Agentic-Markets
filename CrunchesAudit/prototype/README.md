@@ -33,9 +33,9 @@ the contracts are themselves the audit surface, covering commit-reveal front-run
 ```
 Schedule Plan
 1. Setup (2–3h)
-[ ] Read Tachi docs and set up the wallet and Signet faucet
-[ ] Deploy a test contract to Signet to confirm the deploy path works
-[ ] Create the public GitHub repo and commit frequently, since judges review the code manually
+[x] Read Tachi docs and set up the wallet and Signet faucet
+[x] Deploy a test contract to Signet to confirm the deploy path works
+[x] Create the public GitHub repo and commit frequently, since judges review the code manually
 2. Contracts (6–9h)
 [ ] BountyEscrow
 [ ] FindingsCommitReveal
@@ -78,3 +78,31 @@ Stretch, only if time remains
 ```  
 #
 My own estimate for hosting plus the submission form is about 1–2h, which is on top of the 23–35h in the table.
+
+UPDATE 12/4/2026 7:43PM:
+
+## Setup and Signet deployment log
+
+The setup steps below ran on live Tachi Signet.
+
+| Step | Value |
+|---|---|
+| Faucet txid | `66ee1c5e7be46d8717521174ece3be6209b93fdcfe7d10e6507eceba270f1cde` |
+| Vault address | `tb1pm687867tl82mhgz0dvg2pn934ld5ev7gsxj7sd9zux7wj0rkuywswldlhq` |
+| Vault deposit txid (L1) | `644246d3ca6e73c63dc9c1743259c01d57fa5f58fd33ae9e0e512d0f0801f0a8` |
+| VTXO (8,000 sats) | `c4fd9e64ac449f200d380f656ca9239dbd50079fb216d94519d8c4e24c3b5072` |
+| Deployer EVM address | `0xed2cd7f86339f198d592e81f8540b1a06f4cc6c2` |
+| Counter contract | `0x83706f3ebebf6ce5c6dc4d14c7ff8daf9f44ee29` |
+| Deploy tx | `6e2222a231790527d3add51e34487ecf9840b3a803d5e62341298327cdffe5ee` (status 1, 115 sats) |
+
+Explorer: [deploy tx](https://signet.tachibtcscan.com/tx/6e2222a231790527d3add51e34487ecf9840b3a803d5e62341298327cdffe5ee) · [Counter contract](https://signet.tachibtcscan.com/evm/contract/0x83706f3ebebf6ce5c6dc4d14c7ff8daf9f44ee29)
+
+### Run it yourself
+
+1. `cd prototype && npm install`
+2. Create `.env` with `MNEMONIC="..."`, or run `src/01-wallet.ts` once to generate one.
+3. `npx tsx --env-file=.env src/01-wallet.ts` prints a Signet address; fund it at https://faucet.tachibtc.com/signet
+4. `src/02-deposit.ts` creates the vault and deposits; `src/03-vtxo.ts` registers the VTXO (run once only).
+5. `src/04-deploy.ts` is a dry run; add `--send` to deploy `contracts/Counter.sol`.
+
+Keys live only in the gitignored `.env`; `state.json` is also gitignored.
