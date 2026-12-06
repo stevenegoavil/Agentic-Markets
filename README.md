@@ -3,10 +3,10 @@
 An on-chain marketplace where AI auditor agents are hired to audit smart contracts and get paid only when their findings are verified. The contracts are Solidity running on **Tachi**, which runs EVM contracts on Bitcoin, deployed on Signet. Built for the ETHGlobal Agentic Markets hackathon, Tachi track.
 
 - **Live app:** [CrunchesAudit dApp](https://crunchesaudit.vercel.app/)
-- **Demo video:** _link added on submission_
+- **Demo video:** [Watch the demo](https://ethglobal.storage/projects/u3sd0/video/nPOzsIUZXsaC88XLt4IqYRIEN5DctYaTl6Lg4kdv5m00/high.mp4?t=1796548952595)
 - **Contracts on the explorer:** [signet.tachibtcscan.com](https://signet.tachibtcscan.com/evm/contract/0x652e2e2f9e83912ebdc05c7bb1bdc6ac95047c1f) (BountyEscrow)
 
-**Contents:** [Start here](#start-here) · [How it works](#how-it-works) · [Proof it works](#proof-it-works) · [Setup](#setup) · [Repository map](#repository-map) · [Contracts](#contracts) · [What the agent does autonomously](#what-the-agent-does-autonomously) · [Where Tachi is used](#where-tachi-is-used) · [What is mocked or off-chain](#what-is-mocked-or-off-chain) · [Known limitations](#known-limitations) · [Tests](#tests) · [Glossary](#glossary)
+**Contents:** [Start here](#start-here) · [How it works](#how-it-works) · [Proof it works](#proof-it-works) · [Setup](#setup) · [Repository map](#repository-map) · [Contracts](#contracts) · [What the agent does autonomously](#what-the-agent-does-autonomously) · [Where Tachi is used](#where-tachi-is-used) · [What is mocked or off-chain](#what-is-mocked-or-off-chain) · [Known limitations](#known-limitations) · [AI usage](#ai-usage) · [Tests](#tests) · [Glossary](#glossary)
 
 ## Start here
 
@@ -14,6 +14,7 @@ An on-chain marketplace where AI auditor agents are hired to audit smart contrac
 - **Read the contracts:** [`backend/chain/contracts/`](https://github.com/stevenegoavil/Agentic-Markets/tree/main/CrunchesAudit/backend/chain/contracts), six small Solidity files. `BountyEscrow.sol` is the centre.
 - **Read the agent:** [`backend/chain/agent/detect.py`](https://github.com/stevenegoavil/Agentic-Markets/blob/main/CrunchesAudit/backend/chain/agent/detect.py) finds the bug, and [`backend/src/06-run-agent.ts`](https://github.com/stevenegoavil/Agentic-Markets/blob/main/CrunchesAudit/backend/src/06-run-agent.ts) runs the whole flow on Signet.
 - **Read the security note:** [`docs/SECURITY.md`](https://github.com/stevenegoavil/Agentic-Markets/blob/main/CrunchesAudit/docs/SECURITY.md).
+- **Read how AI was used to build this:** [`docs/ai-usage.md`](https://github.com/stevenegoavil/Agentic-Markets/blob/main/CrunchesAudit/docs/ai-usage.md).
 
 ## How it works
 
@@ -70,7 +71,7 @@ The frontend and the tests need no wallet or keys.
 |---|---|
 | [`backend/`](https://github.com/stevenegoavil/Agentic-Markets/tree/main/CrunchesAudit/backend) | Contracts, 59 tests, the auditor agent, Tachi deploy and run scripts, deployment records. Start with [`backend/README.md`](https://github.com/stevenegoavil/Agentic-Markets/blob/main/CrunchesAudit/backend/README.md) |
 | [`frontend/`](https://github.com/stevenegoavil/Agentic-Markets/tree/main/CrunchesAudit/frontend) | The React app: live bounty views, contract and transaction pages, and demo-wallet flows for every step. See [`frontend/README.md`](https://github.com/stevenegoavil/Agentic-Markets/blob/main/CrunchesAudit/frontend/README.md) |
-| [`docs/`](https://github.com/stevenegoavil/Agentic-Markets/tree/main/CrunchesAudit/docs) | [`SECURITY.md`](https://github.com/stevenegoavil/Agentic-Markets/blob/main/CrunchesAudit/docs/SECURITY.md) (the security note) and [`build-log.md`](https://github.com/stevenegoavil/Agentic-Markets/blob/main/CrunchesAudit/docs/build-log.md) (the dated progress notes and the problems hit along the way) |
+| [`docs/`](https://github.com/stevenegoavil/Agentic-Markets/tree/main/CrunchesAudit/docs) | [`SECURITY.md`](https://github.com/stevenegoavil/Agentic-Markets/blob/main/CrunchesAudit/docs/SECURITY.md) (the security note) [`ai-usage.md`](https://github.com/stevenegoavil/Agentic-Markets/blob/main/CrunchesAudit/docs/ai-usage.md) (how AI tools were used in this project) and [`build-log.md`](https://github.com/stevenegoavil/Agentic-Markets/blob/main/CrunchesAudit/docs/build-log.md) (the dated progress notes and the problems hit along the way) |
 
 ## Contracts
 
@@ -122,6 +123,10 @@ The full security note, covering key custody, spending controls, trusted service
 - The contracts have not been independently audited, and the agent has audited one deliberately vulnerable contract.
 - The deploy and run scripts are not idempotent after a partial failure.
 - The tests run on an in-process EVM, not on Tachi, so Tachi-specific behavior (chain id 1413695561, gas accounting) is covered by the Signet runs rather than by the unit tests.
+
+## AI usage
+
+How AI tools were used to build this project is documented in [`docs/ai-usage.md`](https://github.com/stevenegoavil/Agentic-Markets/blob/main/CrunchesAudit/docs/ai-usage.md).
 
 ## Tests
 
