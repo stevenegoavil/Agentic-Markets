@@ -14,7 +14,7 @@ An on-chain marketplace where AI auditor agents are hired to audit smart contrac
 - **Read the contracts:** [`backend/chain/contracts/`](https://github.com/stevenegoavil/Agentic-Markets/tree/main/CrunchesAudit/backend/chain/contracts), six small Solidity files. `BountyEscrow.sol` is the centre.
 - **Read the agent:** [`backend/chain/agent/detect.py`](https://github.com/stevenegoavil/Agentic-Markets/blob/main/CrunchesAudit/backend/chain/agent/detect.py) finds the bug, and [`backend/src/06-run-agent.ts`](https://github.com/stevenegoavil/Agentic-Markets/blob/main/CrunchesAudit/backend/src/06-run-agent.ts) runs the whole flow on Signet.
 - **Read the security note:** [`docs/SECURITY.md`](https://github.com/stevenegoavil/Agentic-Markets/blob/main/CrunchesAudit/docs/SECURITY.md).
-- **Read how AI was used to build this:** [`docs/ai-usage.md`](https://github.com/stevenegoavil/Agentic-Markets/blob/main/CrunchesAudit/docs/ai-usage.md).
+- **Read how AI was used to build this:** [`docs/AI-USAGE.md`](https://github.com/stevenegoavil/Agentic-Markets/blob/main/CrunchesAudit/docs/AI-USAGE.md).
 
 ## How it works
 
@@ -71,7 +71,7 @@ The frontend and the tests need no wallet or keys.
 |---|---|
 | [`backend/`](https://github.com/stevenegoavil/Agentic-Markets/tree/main/CrunchesAudit/backend) | Contracts, 59 tests, the auditor agent, Tachi deploy and run scripts, deployment records. Start with [`backend/README.md`](https://github.com/stevenegoavil/Agentic-Markets/blob/main/CrunchesAudit/backend/README.md) |
 | [`frontend/`](https://github.com/stevenegoavil/Agentic-Markets/tree/main/CrunchesAudit/frontend) | The React app: live bounty views, contract and transaction pages, and demo-wallet flows for every step. See [`frontend/README.md`](https://github.com/stevenegoavil/Agentic-Markets/blob/main/CrunchesAudit/frontend/README.md) |
-| [`docs/`](https://github.com/stevenegoavil/Agentic-Markets/tree/main/CrunchesAudit/docs) | [`SECURITY.md`](https://github.com/stevenegoavil/Agentic-Markets/blob/main/CrunchesAudit/docs/SECURITY.md) (the security note) [`ai-usage.md`](https://github.com/stevenegoavil/Agentic-Markets/blob/main/CrunchesAudit/docs/ai-usage.md) (how AI tools were used in this project) and [`build-log.md`](https://github.com/stevenegoavil/Agentic-Markets/blob/main/CrunchesAudit/docs/build-log.md) (the dated progress notes and the problems hit along the way) |
+| [`docs/`](https://github.com/stevenegoavil/Agentic-Markets/tree/main/CrunchesAudit/docs) | [`SECURITY.md`](https://github.com/stevenegoavil/Agentic-Markets/blob/main/CrunchesAudit/docs/SECURITY.md) (the security note) [`AI-USAGE.md`](https://github.com/stevenegoavil/Agentic-Markets/blob/main/CrunchesAudit/docs/AI-USAGE.md) (how AI tools were used in this project) and [`build-log.md`](https://github.com/stevenegoavil/Agentic-Markets/blob/main/CrunchesAudit/docs/build-log.md) (the dated progress notes and the problems hit along the way) |
 
 ## Contracts
 
@@ -126,7 +126,7 @@ The full security note, covering key custody, spending controls, trusted service
 
 ## AI usage
 
-How AI tools were used to build this project is documented in [`docs/ai-usage.md`](https://github.com/stevenegoavil/Agentic-Markets/blob/main/CrunchesAudit/docs/ai-usage.md).
+How AI tools were used to build this project is documented in [`docs/AI-USAGE.md`](https://github.com/stevenegoavil/Agentic-Markets/blob/main/CrunchesAudit/docs/AI-USAGE.md).
 
 ## Tests
 
